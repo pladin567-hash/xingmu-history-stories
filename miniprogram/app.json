@@ -1,0 +1,43 @@
+{
+  "pages": [
+    "pages/today/today",
+    "pages/archive/archive",
+    "pages/profile/profile",
+    "pages/detail/detail"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#F7F3EA",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "醒木书场",
+    "backgroundColor": "#F7F3EA",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#000000",
+    "selectedColor": "#9E2A2B",
+    "backgroundColor": "#FFFDF8",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/today/today",
+        "text": "今日书场",
+        "iconPath": "assets/icons/today.png",
+        "selectedIconPath": "assets/icons/today-active.png"
+      },
+      {
+        "pagePath": "pages/archive/archive",
+        "text": "往期书单",
+        "iconPath": "assets/icons/archive.png",
+        "selectedIconPath": "assets/icons/archive-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的书签",
+        "iconPath": "assets/icons/profile.png",
+        "selectedIconPath": "assets/icons/profile-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

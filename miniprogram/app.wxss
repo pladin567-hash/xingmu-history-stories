@@ -1,0 +1,167 @@
+/* 醒木书场全局样式（严格纯黑文字 #000000，零蓝色） */
+
+page {
+  background-color: #F7F3EA;
+  color: #000000;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.65;
+  box-sizing: border-box;
+}
+
+view,
+text,
+button,
+input {
+  box-sizing: border-box;
+  color: #000000;
+}
+
+.page-wrap {
+  padding: 24rpx 28rpx 48rpx;
+}
+
+.card {
+  background-color: #FFFDF8;
+  border: 2rpx solid #D6CBB8;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 6rpx 20rpx rgba(32, 24, 16, 0.06);
+}
+
+.card-china {
+  border-left: 10rpx solid #9E2A2B;
+}
+
+.card-world {
+  border-left: 10rpx solid #A67526;
+}
+
+.badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 14rpx;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+  border: 2rpx solid #D6CBB8;
+  background-color: #EFE8DA;
+  color: #000000;
+}
+
+.badge-china {
+  border-color: #9E2A2B;
+  background-color: #F9EBEA;
+}
+
+.badge-world {
+  border-color: #A67526;
+  background-color: #FBF4E4;
+}
+
+.badge-read {
+  border-color: #2D5A3D;
+  background-color: #EBF4EE;
+}
+
+.section-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12rpx;
+  margin: 28rpx 0 18rpx;
+  border-bottom: 3rpx solid #000000;
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: 800;
+}
+
+.section-sub {
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.story-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 800;
+  line-height: 1.4;
+  margin-bottom: 10rpx;
+}
+
+.story-subtitle {
+  display: block;
+  font-size: 27rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+
+.story-teaser {
+  display: block;
+  background-color: #F2EADB;
+  border-left: 6rpx solid #9E2A2B;
+  padding: 18rpx 20rpx;
+  border-radius: 0 10rpx 10rpx 0;
+  font-size: 26rpx;
+  line-height: 1.75;
+  margin-bottom: 18rpx;
+}
+
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16rpx;
+  border-top: 2rpx dashed #D6CBB8;
+}
+
+.card-action {
+  font-size: 26rpx;
+  font-weight: 800;
+  border-bottom: 4rpx solid #9E2A2B;
+  padding-bottom: 2rpx;
+}
+
+.mini-btn {
+  display: inline-block;
+  padding: 8rpx 22rpx;
+  border-radius: 999rpx;
+  border: 2rpx solid #D6CBB8;
+  background-color: #FFFDF8;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.mini-btn-active {
+  border-color: #9E2A2B;
+  background-color: #F9EBEA;
+}
+
+.empty-box {
+  background-color: #FFFDF8;
+  border: 2rpx dashed #000000;
+  border-radius: 20rpx;
+  padding: 48rpx 30rpx;
+  text-align: center;
+}
+
+.empty-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 800;
+  margin-bottom: 10rpx;
+}
+
+.empty-desc {
+  display: block;
+  font-size: 26rpx;
+}

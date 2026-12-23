@@ -1,0 +1,83 @@
+name: Daily History Storyteller
+
+on:
+  schedule:
+    # 北京时间每天早上 07:00（UTC 23:00）自动生成当日历史故事
+    - cron: "0 23 * * *"
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "每日生成故事篇数（2 或 3）"
+        required: false
+        default: "3"
+      force:
+        description: "若当日已有故事，是否强制重新生成（true/false）"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "xingmu-daily-pages"
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Generate daily history stories
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          HISTORY_RSS_URLS: ${{ secrets.HISTORY_RSS_URLS }}
+        run: |
+          COUNT="${{ github.event.inputs.count || '3' }}"
+          FORCE_FLAG=""
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then
+            FORCE_FLAG="--force"
+          fi
+          python -m pipeline.run --count "$COUNT" $FORCE_FLAG
+
+      - name: Commit updated story data
+        run: |
+          git config user.name "xingmu-storyteller-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data web/data miniprogram/data
+          if git diff --cached --quiet; then
+            echo "No new stories to commit."
+          else
+            git commit -m "chore(stories): daily history update $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: Upload web artifact for GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+
+  deploy:
+    needs: generate
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

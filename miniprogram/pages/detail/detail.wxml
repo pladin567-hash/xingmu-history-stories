@@ -1,0 +1,69 @@
+<view class="page-wrap" wx:if="{{story}}">
+  <view class="toolbar">
+    <view class="font-group">
+      <text class="tool-pill {{fontSizeKey === 'sm' ? 'tool-pill-active' : ''}}" bindtap="onSetFont" data-size="sm">小字</text>
+      <text class="tool-pill {{fontSizeKey === 'md' ? 'tool-pill-active' : ''}}" bindtap="onSetFont" data-size="md">中字</text>
+      <text class="tool-pill {{fontSizeKey === 'lg' ? 'tool-pill-active' : ''}}" bindtap="onSetFont" data-size="lg">大字</text>
+    </view>
+    <view class="action-group">
+      <text class="mini-btn {{isBookmarked ? 'mini-btn-active' : ''}}" bindtap="onToggleBookmark">{{isBookmarked ? '已收藏' : '收藏'}}</text>
+      <text class="mini-btn {{isRead ? 'mini-btn-read' : ''}}" bindtap="onToggleRead">{{isRead ? '已听毕' : '标已听'}}</text>
+    </view>
+  </view>
+
+  <view class="article-card">
+    <view class="badges-row">
+      <text class="badge {{story.region === 'china' ? 'badge-china' : 'badge-world'}}">{{story.region_label}}</text>
+      <text class="badge">{{story.era}} · {{story.year_label}}</text>
+      <text class="badge">{{dateZh}} · 第{{story.slot}}回</text>
+    </view>
+
+    <text class="detail-title">{{story.title}}</text>
+    <text class="detail-subtitle">{{story.subtitle}}</text>
+
+    <view class="opening-box" style="font-size: {{fontSizeRpx + 1}}rpx;">{{story.opening}}</view>
+
+    <view class="body-wrap">
+      <block wx:for="{{story.paragraphs}}" wx:key="*this">
+        <text class="body-para" style="font-size: {{fontSizeRpx}}rpx;">{{item}}</text>
+      </block>
+    </view>
+
+    <view class="ending-box" style="font-size: {{fontSizeRpx}}rpx;">{{story.ending}}</view>
+
+    <view class="fact-box">
+      <view class="fact-head">
+        <text class="fact-title">史实速览卡</text>
+        <text class="badge">客观史料对照</text>
+      </view>
+      <text class="fact-line"><text class="bold">时间：</text>{{story.fact_card.time}}</text>
+      <text class="fact-line"><text class="bold">地点：</text>{{story.fact_card.location}}</text>
+      <text class="fact-line"><text class="bold">关键人物：</text>{{figuresText}}</text>
+      <view class="fact-block"><text class="bold">史实摘要：</text>{{story.fact_card.summary}}</view>
+      <view class="fact-block fact-takeaway"><text class="bold">记住这一条：</text>{{story.fact_card.takeaway}}</view>
+      <view class="sources-wrap">
+        <text class="bold">出处来源（点击复制链接）：</text>
+        <block wx:for="{{story.sources}}" wx:key="url">
+          <text class="source-link" bindtap="onCopySource" data-url="{{item.url}}">· [{{item.platform}}] {{item.title}}</text>
+        </block>
+      </view>
+    </view>
+
+    <view class="quiz-card" wx:if="{{story.quiz && story.quiz.options.length}}">
+      <text class="quiz-head">听书小考 · 随堂巩固</text>
+      <text class="quiz-q">{{story.quiz.question}}</text>
+      <block wx:for="{{story.quiz.options}}" wx:key="*this">
+        <view
+          class="quiz-opt {{selectedQuiz >= 0 && index === story.quiz.answer_index ? 'quiz-correct' : ''}} {{selectedQuiz === index && index !== story.quiz.answer_index ? 'quiz-wrong' : ''}}"
+          bindtap="onAnswerQuiz"
+          data-index="{{index}}"
+        >
+          {{optionLetters[index]}}. {{item}}
+        </view>
+      </block>
+      <view wx:if="{{selectedQuiz >= 0}}" class="quiz-feedback {{quizCorrect ? 'quiz-correct' : 'quiz-wrong'}}">
+        <text class="bold">{{quizCorrect ? '答对了！' : '差一点儿：'}}</text>{{story.quiz.explanation}}
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,18 @@
+{
+  "description": "「醒木书场」每日历史小故事微信小程序配置",
+  "packOptions": {
+    "ignore": []
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.5.0",
+  "appid": "touristappid",
+  "projectname": "xingmu-history-storyteller",
+  "condition": {}
+}
