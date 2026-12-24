@@ -74,12 +74,12 @@
 如果你想让每天从维基百科、B站热点、海外历史 RSS 抓来的新鲜选题都自动改写成 **800–1200 字地道中文说书体**，只需配置 3 个环境变量（或在 GitHub 仓库 `Settings -> Secrets and variables -> Actions` 添加同名 Secret）：
 
 ### 方式 A：接 Google Gemini API（最省心，仅需 1 个 Secret）
-只需配置 `GEMINI_API_KEY`，系统会自动走 Google 官方 OpenAI 兼容接口并默认选用高额度模型 `gemini-2.5-flash-lite`（每天仅调用约 3 次，几乎不占免费额度）：
+只需配置 `GEMINI_API_KEY`，系统会自动走 Google 官方 OpenAI 兼容接口并默认选用高额度模型 `gemini-3.5-flash-lite`（每天仅调用约 3 次，几乎不占免费额度）：
 
 | 变量名 | 说明 |
 | :--- | :--- |
 | `GEMINI_API_KEY` | 在 Google AI Studio 申请的 API Key（建议新建独立 Project 避免与其他网站共享配额） |
-| `LLM_MODEL`（可选） | 默认 `gemini-2.5-flash-lite`，也可改为 `gemini-2.5-flash` |
+| `LLM_MODEL`（可选） | 默认 `gemini-3.5-flash-lite`，也可改为其他兼容 Gemini 模型 |
 
 ### 方式 B：接其他 OpenAI 兼容模型（DeepSeek / 通义 / Kimi / OpenAI）
 配置以下 3 个环境变量（或在 GitHub 仓库 `Settings -> Secrets and variables -> Actions` 添加同名 Secret）：

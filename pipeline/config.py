@@ -11,7 +11,7 @@ DEFAULT_RSS_URLS: tuple[str, ...] = (
     "https://www.historyextra.com/feed/",
 )
 GEMINI_OPENAI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai"
-DEFAULT_GEMINI_MODEL = "gemini-2.5-flash-lite"
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
 
 
 def _resolve_llm_defaults() -> tuple[str, str, str]:
