@@ -71,6 +71,27 @@ jobs:
         with:
           path: web
 
+      - name: Optional upload WeChat Mini Program via miniprogram-ci
+        env:
+          WECHAT_UPLOAD_KEY: ${{ secrets.WECHAT_UPLOAD_KEY }}
+        run: |
+          if [ -z "$WECHAT_UPLOAD_KEY" ]; then
+            echo "WECHAT_UPLOAD_KEY not configured; skipping automatic WeChat Mini Program upload."
+            exit 0
+          fi
+          APPID=$(python -c "import json; print(json.load(open('miniprogram/project.config.json', encoding='utf-8'))['appid'])")
+          KEY_FILE="/tmp/private.${APPID}.key"
+          printf "%s\n" "$WECHAT_UPLOAD_KEY" > "$KEY_FILE"
+          VERSION="1.0.$(date -u +%Y%m%d)"
+          npx --yes miniprogram-ci upload \
+            --pp ./miniprogram \
+            --pkp "$KEY_FILE" \
+            --appid "$APPID" \
+            --uv "$VERSION" \
+            --ud "醒木书场每日自动更新 ${VERSION}" \
+            -r 1
+          rm -f "$KEY_FILE"
+
   deploy:
     needs: generate
     if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
