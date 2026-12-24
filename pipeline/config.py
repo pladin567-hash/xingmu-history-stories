@@ -18,20 +18,16 @@ def _resolve_llm_defaults() -> tuple[str, str, str]:
     """优先读取通用 LLM_* 配置；若仅配置 GEMINI_API_KEY / GOOGLE_API_KEY 则自动启用 Google Gemini。"""
     llm_key = os.environ.get("LLM_API_KEY", "").strip()
     gemini_key = (os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") or "").strip()
+    env_base_url = os.environ.get("LLM_BASE_URL", "").strip().rstrip("/")
+    env_model = os.environ.get("LLM_MODEL", "").strip()
 
     if llm_key:
-        base_url = os.environ.get("LLM_BASE_URL", "https://api.openai.com/v1").strip().rstrip("/")
-        model = os.environ.get("LLM_MODEL", "gpt-4o-mini").strip()
-        return llm_key, base_url, model
+        return llm_key, (env_base_url or "https://api.openai.com/v1"), (env_model or "gpt-4o-mini")
 
     if gemini_key:
-        base_url = os.environ.get("LLM_BASE_URL", GEMINI_OPENAI_BASE_URL).strip().rstrip("/")
-        model = os.environ.get("LLM_MODEL", DEFAULT_GEMINI_MODEL).strip()
-        return gemini_key, base_url, model
+        return gemini_key, (env_base_url or GEMINI_OPENAI_BASE_URL), (env_model or DEFAULT_GEMINI_MODEL)
 
-    base_url = os.environ.get("LLM_BASE_URL", "https://api.openai.com/v1").strip().rstrip("/")
-    model = os.environ.get("LLM_MODEL", "gpt-4o-mini").strip()
-    return "", base_url, model
+    return "", (env_base_url or "https://api.openai.com/v1"), (env_model or "gpt-4o-mini")
 
 
 def _parse_bool_env(name: str, default: bool) -> bool:

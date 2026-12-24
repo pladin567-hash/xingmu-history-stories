@@ -21,7 +21,16 @@ class WikiOnThisDayCollector(BaseCollector):
     name = "wiki_on_this_day"
 
     def __init__(self, fetcher: Callable[[str, float], Any] | None = None) -> None:
-        self._fetcher = fetcher or (lambda url, timeout: fetch_json(url, timeout=timeout))
+        self._fetcher = fetcher or (
+            lambda url, timeout: fetch_json(
+                url,
+                timeout=timeout,
+                headers={
+                    "User-Agent": "XingmuHistoryStoryteller/1.0 (https://github.com/pladin567-hash/xingmu-history-stories)",
+                    "Api-User-Agent": "XingmuHistoryStoryteller/1.0",
+                },
+            )
+        )
 
     def collect(self, target_date: dt.date, timeout: float = 8.0) -> list[CandidateTopic]:
         mm = f"{target_date.month:02d}"

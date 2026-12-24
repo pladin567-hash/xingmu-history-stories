@@ -86,7 +86,12 @@ class TestStoryteller(unittest.TestCase):
     def test_gemini_api_key_auto_configures_google_endpoint(self) -> None:
         with mock.patch.dict(
             os.environ,
-            {"GEMINI_API_KEY": "AIza-test-key"},
+            {
+                "GEMINI_API_KEY": "AIza-test-key",
+                "LLM_API_KEY": "",
+                "LLM_BASE_URL": "",
+                "LLM_MODEL": "",
+            },
             clear=True,
         ):
             cfg = PipelineConfig()
