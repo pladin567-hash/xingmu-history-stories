@@ -1,7 +1,9 @@
 import json
+import os
 import unittest
+from unittest import mock
 
-from pipeline.config import PipelineConfig
+from pipeline.config import DEFAULT_GEMINI_MODEL, GEMINI_OPENAI_BASE_URL, PipelineConfig
 from pipeline.models import CandidateTopic, SourceRef, validate_story_dict
 from pipeline.storyteller import StorytellerWriter
 
@@ -59,7 +61,10 @@ class TestStoryteller(unittest.TestCase):
                 return "not valid json at all"
             return f"```json\n{json.dumps(valid_json, ensure_ascii=False)}\n```"
 
-        writer = StorytellerWriter(PipelineConfig(llm_api_key="test-key"), llm_caller=flaky_llm)
+        writer = StorytellerWriter(
+            PipelineConfig(llm_api_key="test-key", llm_min_interval_seconds=0),
+            llm_caller=flaky_llm,
+        )
         story = writer.write_story(_live_candidate(), date_str="2026-12-24", slot=1)
         self.assertEqual(calls["n"], 2)
         self.assertEqual(story.generation_mode, "llm")
@@ -69,11 +74,25 @@ class TestStoryteller(unittest.TestCase):
         def always_fail(cfg, sys_p, usr_p) -> str:
             raise TimeoutError("api timeout")
 
-        writer = StorytellerWriter(PipelineConfig(llm_api_key="test-key"), llm_caller=always_fail)
+        writer = StorytellerWriter(
+            PipelineConfig(llm_api_key="test-key", llm_min_interval_seconds=0),
+            llm_caller=always_fail,
+        )
         story = writer.write_story(_live_candidate(), date_str="2026-12-24", slot=2)
         self.assertEqual(story.generation_mode, "template")
         self.assertEqual(validate_story_dict(story.to_dict()), [])
         self.assertIn("1453", story.fact_card.summary)
+
+    def test_gemini_api_key_auto_configures_google_endpoint(self) -> None:
+        with mock.patch.dict(
+            os.environ,
+            {"GEMINI_API_KEY": "AIza-test-key"},
+            clear=True,
+        ):
+            cfg = PipelineConfig()
+            self.assertEqual(cfg.llm_api_key, "AIza-test-key")
+            self.assertEqual(cfg.llm_base_url, GEMINI_OPENAI_BASE_URL)
+            self.assertEqual(cfg.llm_model, DEFAULT_GEMINI_MODEL)
 
 
 if __name__ == "__main__":

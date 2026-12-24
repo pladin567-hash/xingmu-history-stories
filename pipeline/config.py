@@ -10,6 +10,28 @@ DEFAULT_RSS_URLS: tuple[str, ...] = (
     "https://www.historytoday.com/feed/rss.xml",
     "https://www.historyextra.com/feed/",
 )
+GEMINI_OPENAI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai"
+DEFAULT_GEMINI_MODEL = "gemini-2.5-flash-lite"
+
+
+def _resolve_llm_defaults() -> tuple[str, str, str]:
+    """优先读取通用 LLM_* 配置；若仅配置 GEMINI_API_KEY / GOOGLE_API_KEY 则自动启用 Google Gemini。"""
+    llm_key = os.environ.get("LLM_API_KEY", "").strip()
+    gemini_key = (os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") or "").strip()
+
+    if llm_key:
+        base_url = os.environ.get("LLM_BASE_URL", "https://api.openai.com/v1").strip().rstrip("/")
+        model = os.environ.get("LLM_MODEL", "gpt-4o-mini").strip()
+        return llm_key, base_url, model
+
+    if gemini_key:
+        base_url = os.environ.get("LLM_BASE_URL", GEMINI_OPENAI_BASE_URL).strip().rstrip("/")
+        model = os.environ.get("LLM_MODEL", DEFAULT_GEMINI_MODEL).strip()
+        return gemini_key, base_url, model
+
+    base_url = os.environ.get("LLM_BASE_URL", "https://api.openai.com/v1").strip().rstrip("/")
+    model = os.environ.get("LLM_MODEL", "gpt-4o-mini").strip()
+    return "", base_url, model
 
 
 def _parse_bool_env(name: str, default: bool) -> bool:
@@ -35,11 +57,10 @@ class PipelineConfig:
     offline: bool = False
     force: bool = False
     bundle_limit: int = 30
-    llm_api_key: str = field(default_factory=lambda: os.environ.get("LLM_API_KEY", "").strip())
-    llm_base_url: str = field(
-        default_factory=lambda: os.environ.get("LLM_BASE_URL", "https://api.openai.com/v1").strip().rstrip("/")
-    )
-    llm_model: str = field(default_factory=lambda: os.environ.get("LLM_MODEL", "gpt-4o-mini").strip())
+    llm_api_key: str = field(default_factory=lambda: _resolve_llm_defaults()[0])
+    llm_base_url: str = field(default_factory=lambda: _resolve_llm_defaults()[1])
+    llm_model: str = field(default_factory=lambda: _resolve_llm_defaults()[2])
+    llm_min_interval_seconds: float = 1.5
     rss_urls: tuple[str, ...] = field(default_factory=_parse_rss_env)
     enable_wiki: bool = field(default_factory=lambda: _parse_bool_env("ENABLE_WIKI_COLLECTOR", True))
     enable_bilibili: bool = field(default_factory=lambda: _parse_bool_env("ENABLE_BILIBILI_COLLECTOR", True))

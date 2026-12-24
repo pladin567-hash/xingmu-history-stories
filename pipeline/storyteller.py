@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+import time
 import urllib.error
 import urllib.request
 from typing import Any, Callable
@@ -166,6 +167,7 @@ class StorytellerWriter:
     ) -> None:
         self._config = config
         self._llm_caller = llm_caller or _default_llm_caller
+        self._last_llm_call_ts: float = 0.0
 
     def write_story(self, candidate: CandidateTopic, date_str: str, slot: int) -> Story:
         if candidate.prewritten is not None:
@@ -221,6 +223,12 @@ class StorytellerWriter:
         )
         for attempt in range(2):
             try:
+                if self._last_llm_call_ts > 0 and self._config.llm_min_interval_seconds > 0:
+                    elapsed = time.monotonic() - self._last_llm_call_ts
+                    wait = self._config.llm_min_interval_seconds - elapsed
+                    if wait > 0:
+                        time.sleep(wait)
+                self._last_llm_call_ts = time.monotonic()
                 raw_text = self._llm_caller(self._config, STORYTELLER_SYSTEM_PROMPT, user_prompt)
                 parsed = _extract_json_object(raw_text)
                 region = candidate.region if candidate.region in REGION_LABELS else "world"
