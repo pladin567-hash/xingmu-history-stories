@@ -5,6 +5,6 @@
 //    小程序将自动拉取每日最新更新，断网时无缝回退至缓存与离线包。
 
 module.exports = {
-  remoteDataUrl: "",
+  remoteDataUrl: "https://pladin567-hash.github.io/xingmu-history-stories/data/stories.json",
   requestTimeoutMs: 6000
 };
