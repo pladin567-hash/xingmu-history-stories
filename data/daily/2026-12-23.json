@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "date": "2026-12-23",
-  "updated_at": "2026-12-24T10:28:57+08:00",
+  "updated_at": "2026-12-24T23:31:40+08:00",
   "stories": [
     {
       "id": "2026-12-23-world-6d40df",
@@ -56,7 +56,14 @@
           "url": "https://zh.wikipedia.org/wiki/%E5%BA%9E%E8%B4%9D"
         }
       ],
-      "generation_mode": "curated"
+      "generation_mode": "curated",
+      "cover": {
+        "url": "assets/story-images/2026-12-23-world-6d40df.jpg",
+        "fallback": "assets/covers/world-classical.jpg",
+        "caption": "历史影像 · 庞贝（维基共享资源）",
+        "kind": "wiki",
+        "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Theathres_of_Pompeii.jpg/330px-Theathres_of_Pompeii.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
     },
     {
       "id": "2026-12-23-china-282288",
@@ -113,7 +120,14 @@
           "url": "https://zh.wikipedia.org/wiki/%E8%8D%94%E6%9E%9D%E9%81%93"
         }
       ],
-      "generation_mode": "curated"
+      "generation_mode": "curated",
+      "cover": {
+        "url": "assets/story-images/2026-12-23-china-282288.jpg",
+        "fallback": "assets/covers/china-tang-song.jpg",
+        "caption": "历史影像 · 唐玄宗（维基共享资源）",
+        "kind": "wiki",
+        "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Xuanzong_%28emperor_of_the_Tang_dynasty%29.png/330px-Xuanzong_%28emperor_of_the_Tang_dynasty%29.png?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
     },
     {
       "id": "2026-12-23-world-ad5377",
@@ -168,7 +182,14 @@
           "url": "https://zh.wikipedia.org/wiki/%E5%9C%A3%E6%AF%8D%E7%99%BE%E8%8A%B1%E5%A4%A7%E6%95%99%E5%A0%82"
         }
       ],
-      "generation_mode": "curated"
+      "generation_mode": "curated",
+      "cover": {
+        "url": "assets/story-images/2026-12-23-world-ad5377.jpg",
+        "fallback": "assets/covers/world-exploration.jpg",
+        "caption": "历史影像 · 聖母百花大教堂（维基共享资源）",
+        "kind": "wiki",
+        "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/View_of_Santa_Maria_del_Fiore_in_Florence.jpg/330px-View_of_Santa_Maria_del_Fiore_in_Florence.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
     }
   ]
 }

@@ -165,3 +165,84 @@ input {
   display: block;
   font-size: 26rpx;
 }
+
+/* 卡片封面与紧凑缩略图 */
+.card-with-cover {
+  padding: 0;
+  overflow: hidden;
+}
+
+.card-cover-wrap {
+  position: relative;
+  width: 100%;
+  height: 310rpx;
+  background-color: #EFE8DA;
+  border-bottom: 2rpx solid #D6CBB8;
+  overflow: hidden;
+}
+
+.card-cover-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cover-pill {
+  position: absolute;
+  right: 18rpx;
+  bottom: 16rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  background-color: #FFFDF8;
+  border: 2rpx solid #000000;
+  font-size: 20rpx;
+  font-weight: 700;
+  color: #000000;
+}
+
+.card-content {
+  padding: 24rpx 28rpx 26rpx;
+}
+
+.compact-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 20rpx;
+  margin-bottom: 16rpx;
+}
+
+.compact-thumb {
+  width: 196rpx;
+  height: 142rpx;
+  border-radius: 12rpx;
+  border: 2rpx solid #D6CBB8;
+  background-color: #EFE8DA;
+  flex-shrink: 0;
+}
+
+.compact-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.compact-badges {
+  margin-bottom: 8rpx;
+}
+
+.compact-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 800;
+  line-height: 1.38;
+  margin-bottom: 6rpx;
+}
+
+.compact-date {
+  display: block;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.archive-subtitle {
+  margin-bottom: 16rpx;
+}

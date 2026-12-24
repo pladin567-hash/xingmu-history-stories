@@ -48,7 +48,7 @@ Page({
         return true;
       })
       .map((s) =>
-        Object.assign({}, s, {
+        Object.assign({}, s, store.resolveCover(s), {
           dateZh: store.formatDateZh(s.date),
           isRead: readSet.has(s.id),
           isBookmarked: bookmarkSet.has(s.id)
@@ -77,6 +77,17 @@ Page({
     const id = e.currentTarget.dataset.id;
     wx.navigateTo({
       url: `/pages/detail/detail?id=${encodeURIComponent(id)}`
+    });
+  },
+
+  onCoverError(e) {
+    const idx = Number(e.currentTarget.dataset.index);
+    const list = this.data.filteredStories;
+    if (!Array.isArray(list) || !list[idx]) return;
+    const item = list[idx];
+    if (item.coverUrl === item.coverFallback) return;
+    this.setData({
+      [`filteredStories[${idx}].coverUrl`]: item.coverFallback
     });
   },
 

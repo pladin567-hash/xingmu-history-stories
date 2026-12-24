@@ -59,6 +59,46 @@
   border-bottom: 2rpx solid #D6CBB8;
 }
 
+.detail-cover-box {
+  margin-bottom: 26rpx;
+  border: 2rpx solid #D6CBB8;
+  border-radius: 16rpx;
+  background-color: #F7F3EA;
+  overflow: hidden;
+}
+
+.detail-cover-img {
+  width: 100%;
+  height: 360rpx;
+  display: block;
+  background-color: #EFE8DA;
+}
+
+.detail-cover-meta {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 14rpx 18rpx;
+  border-top: 2rpx solid #D6CBB8;
+  background-color: #F7F3EA;
+}
+
+.detail-cover-badge {
+  padding: 2rpx 12rpx;
+  border-radius: 999rpx;
+  border: 2rpx solid #9E2A2B;
+  background-color: #F9EBEA;
+  font-size: 20rpx;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.detail-cover-caption {
+  font-size: 22rpx;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
 .opening-box {
   background-color: #F2EADB;
   border-left: 8rpx solid #9E2A2B;

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "date": "2026-12-24",
-  "updated_at": "2026-12-24T10:28:57+08:00",
+  "updated_at": "2026-12-24T23:31:40+08:00",
   "stories": [
     {
       "id": "2026-12-24-china-995946",
@@ -56,7 +56,14 @@
           "url": "https://zh.wikipedia.org/wiki/759%E5%B9%B4"
         }
       ],
-      "generation_mode": "llm"
+      "generation_mode": "llm",
+      "cover": {
+        "url": "assets/story-images/2026-12-24-china-995946.jpg",
+        "fallback": "assets/covers/china-tang-song.jpg",
+        "caption": "历史影像 · 杜甫（维基共享资源）",
+        "kind": "wiki",
+        "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Dufu.jpg/330px-Dufu.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
     },
     {
       "id": "2026-12-24-world-8e70bb",
@@ -111,7 +118,14 @@
           "url": "https://zh.wikipedia.org/wiki/1968%E5%B9%B4"
         }
       ],
-      "generation_mode": "llm"
+      "generation_mode": "llm",
+      "cover": {
+        "url": "assets/story-images/2026-12-24-world-8e70bb.jpg",
+        "fallback": "assets/covers/world-modern.jpg",
+        "caption": "历史影像 · 地出（维基共享资源）",
+        "kind": "wiki",
+        "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/NASA-Apollo8-Dec24-Earthrise.jpg/330px-NASA-Apollo8-Dec24-Earthrise.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
     },
     {
       "id": "2026-12-24-china-4c732f",
@@ -166,7 +180,14 @@
           "url": "https://zh.wikipedia.org/wiki/%E6%B8%85%E6%98%8E%E4%B8%8A%E6%B2%B3%E5%9B%BE"
         }
       ],
-      "generation_mode": "curated"
+      "generation_mode": "curated",
+      "cover": {
+        "url": "assets/story-images/2026-12-24-china-4c732f.jpg",
+        "fallback": "assets/covers/china-tang-song.jpg",
+        "caption": "历史影像 · 清明上河圖（维基共享资源）",
+        "kind": "wiki",
+        "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Bianjing_city_gate.JPG/330px-Bianjing_city_gate.JPG?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      }
     }
   ]
 }

@@ -21,6 +21,14 @@
     <text class="detail-title">{{story.title}}</text>
     <text class="detail-subtitle">{{story.subtitle}}</text>
 
+    <view class="detail-cover-box" wx:if="{{coverUrl}}" bindtap="onPreviewCover">
+      <image class="detail-cover-img" src="{{coverUrl}}" mode="aspectFill" binderror="onCoverError" />
+      <view class="detail-cover-meta">
+        <text class="detail-cover-badge">{{coverBadge}}</text>
+        <text class="detail-cover-caption">{{coverCaption}}</text>
+      </view>
+    </view>
+
     <view class="opening-box" style="font-size: {{fontSizeRpx + 1}}rpx;">{{story.opening}}</view>
 
     <view class="body-wrap">

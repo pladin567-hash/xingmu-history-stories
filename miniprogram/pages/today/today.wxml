@@ -1,15 +1,21 @@
 <view class="page-wrap">
   <view class="hero-card">
-    <view class="hero-top">
-      <text class="hero-kicker">今日开讲 · {{sourceLabel}}</text>
-      <text class="hero-date">{{latestDateZh}}</text>
+    <view class="hero-media-wrap">
+      <image class="hero-media" src="{{heroCover}}" mode="aspectFill" />
+      <text class="hero-media-seal">醒木书场</text>
     </view>
-    <text class="hero-title">醒木一拍，今日 {{todayStories.length}} 回历史故事已备好</text>
-    <text class="hero-desc">每天三五分钟，听中外史话，收史实卡片，答一题牢记脉络。</text>
-    <view class="progress-wrap">
-      <text class="progress-text">今日听书进度：{{readCountToday}} / {{todayStories.length}} 回</text>
-      <view class="progress-track">
-        <view class="progress-fill" style="width: {{progressPct}}%;"></view>
+    <view class="hero-body">
+      <view class="hero-top">
+        <text class="hero-kicker">今日开讲 · {{sourceLabel}}</text>
+        <text class="hero-date">{{latestDateZh}}</text>
+      </view>
+      <text class="hero-title">醒木一拍，今日 {{todayStories.length}} 回历史故事已备好</text>
+      <text class="hero-desc">每天三五分钟，听中外史话，赏历史影像，答一题牢记脉络。</text>
+      <view class="progress-wrap">
+        <text class="progress-text">今日听书进度：{{readCountToday}} / {{todayStories.length}} 回</text>
+        <view class="progress-track">
+          <view class="progress-fill" style="width: {{progressPct}}%;"></view>
+        </view>
       </view>
     </view>
   </view>
@@ -20,19 +26,33 @@
   </view>
 
   <block wx:for="{{todayStories}}" wx:key="id">
-    <view class="card {{item.region === 'china' ? 'card-china' : 'card-world'}}" bindtap="onOpenStory" data-id="{{item.id}}">
-      <view class="badges-row">
-        <text class="badge {{item.region === 'china' ? 'badge-china' : 'badge-world'}}">{{item.region_label}}</text>
-        <text class="badge">{{item.era}} · {{item.year_label}}</text>
-        <text class="badge">约{{item.read_minutes}}分钟</text>
-        <text wx:if="{{item.isRead}}" class="badge badge-read">已听毕</text>
+    <view class="card card-with-cover {{item.region === 'china' ? 'card-china' : 'card-world'}}" bindtap="onOpenStory" data-id="{{item.id}}">
+      <view class="card-cover-wrap">
+        <image
+          class="card-cover-img"
+          src="{{item.coverUrl}}"
+          mode="aspectFill"
+          lazy-load="true"
+          binderror="onCoverError"
+          data-list="todayStories"
+          data-index="{{index}}"
+        />
+        <text class="cover-pill">{{item.coverBadge}}</text>
       </view>
-      <text class="story-title">{{item.title}}</text>
-      <text class="story-subtitle">{{item.subtitle}}</text>
-      <text class="story-teaser">{{item.opening}}</text>
-      <view class="card-bottom">
-        <text class="mini-btn {{item.isBookmarked ? 'mini-btn-active' : ''}}" catchtap="onToggleBookmark" data-id="{{item.id}}">{{item.isBookmarked ? '已收藏' : '收藏'}}</text>
-        <text class="card-action">落座听书 →</text>
+      <view class="card-content">
+        <view class="badges-row">
+          <text class="badge {{item.region === 'china' ? 'badge-china' : 'badge-world'}}">{{item.region_label}}</text>
+          <text class="badge">{{item.era}} · {{item.year_label}}</text>
+          <text class="badge">约{{item.read_minutes}}分钟</text>
+          <text wx:if="{{item.isRead}}" class="badge badge-read">已听毕</text>
+        </view>
+        <text class="story-title">{{item.title}}</text>
+        <text class="story-subtitle">{{item.subtitle}}</text>
+        <text class="story-teaser">{{item.opening}}</text>
+        <view class="card-bottom">
+          <text class="mini-btn {{item.isBookmarked ? 'mini-btn-active' : ''}}" catchtap="onToggleBookmark" data-id="{{item.id}}">{{item.isBookmarked ? '已收藏' : '收藏'}}</text>
+          <text class="card-action">落座听书 →</text>
+        </view>
       </view>
     </view>
   </block>
@@ -44,14 +64,26 @@
 
   <block wx:for="{{recentStories}}" wx:key="id">
     <view class="card {{item.region === 'china' ? 'card-china' : 'card-world'}}" bindtap="onOpenStory" data-id="{{item.id}}">
-      <view class="badges-row">
-        <text class="badge {{item.region === 'china' ? 'badge-china' : 'badge-world'}}">{{item.region_label}}</text>
-        <text class="badge">{{item.dateZh}}</text>
-        <text class="badge">{{item.era}}</text>
-        <text wx:if="{{item.isRead}}" class="badge badge-read">已听毕</text>
+      <view class="compact-row">
+        <image
+          class="compact-thumb"
+          src="{{item.coverUrl}}"
+          mode="aspectFill"
+          lazy-load="true"
+          binderror="onCoverError"
+          data-list="recentStories"
+          data-index="{{index}}"
+        />
+        <view class="compact-info">
+          <view class="badges-row compact-badges">
+            <text class="badge {{item.region === 'china' ? 'badge-china' : 'badge-world'}}">{{item.region_label}}</text>
+            <text class="badge">{{item.era}}</text>
+            <text wx:if="{{item.isRead}}" class="badge badge-read">已听毕</text>
+          </view>
+          <text class="compact-title">{{item.title}}</text>
+          <text class="compact-date">{{item.dateZh}}</text>
+        </view>
       </view>
-      <text class="story-title">{{item.title}}</text>
-      <text class="story-subtitle">{{item.subtitle}}</text>
       <view class="card-bottom">
         <text class="mini-btn {{item.isBookmarked ? 'mini-btn-active' : ''}}" catchtap="onToggleBookmark" data-id="{{item.id}}">{{item.isBookmarked ? '已收藏' : '收藏'}}</text>
         <text class="card-action">继续听书 →</text>

@@ -6,6 +6,7 @@ import datetime as dt
 from typing import Any, Callable
 
 from pipeline.collectors.base import BaseCollector, fetch_json, infer_era, infer_region, strip_html
+from pipeline.media import extract_wiki_image_from_pages
 from pipeline.models import CandidateTopic, SourceRef, slugify_topic_key
 
 
@@ -68,6 +69,7 @@ class WikiOnThisDayCollector(BaseCollector):
                 primary_page.get("content_urls", {}).get("desktop", {}).get("page")
                 or f"https://zh.wikipedia.org/wiki/{target_date.month}月{target_date.day}日"
             )
+            image_url, image_caption = extract_wiki_image_from_pages(pages)
 
             combined_text = f"{page_title} {event_text} {extract}"
             region = infer_region(combined_text)
@@ -100,6 +102,8 @@ class WikiOnThisDayCollector(BaseCollector):
                     figures=[page_title] if page_title else [],
                     location="详见史实简介",
                     tags=["历史上的今天", era, "中国史" if region == "china" else "世界史"],
+                    image_url=image_url,
+                    image_caption=image_caption,
                 )
             )
         return results

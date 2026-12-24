@@ -11,6 +11,10 @@ Page({
     story: null,
     dateZh: "",
     figuresText: "",
+    coverUrl: "",
+    coverFallback: "",
+    coverCaption: "",
+    coverBadge: "",
     isBookmarked: false,
     isRead: false,
     fontSizeKey: "md",
@@ -29,11 +33,16 @@ Page({
       const selectedQuiz = store.getQuizAnswer(story.id);
       const quizCorrect =
         selectedQuiz >= 0 && story.quiz && selectedQuiz === story.quiz.answer_index;
+      const cover = store.resolveCover(story);
 
       this.setData({
         story,
         dateZh: store.formatDateZh(story.date),
         figuresText: ((story.fact_card && story.fact_card.figures) || []).join("、"),
+        coverUrl: cover.coverUrl,
+        coverFallback: cover.coverFallback,
+        coverCaption: cover.coverCaption,
+        coverBadge: cover.coverBadge,
         isBookmarked: store.getBookmarks().indexOf(story.id) >= 0,
         isRead: store.getReadIds().indexOf(story.id) >= 0,
         fontSizeKey,
@@ -82,6 +91,22 @@ Page({
     });
   },
 
+  onCoverError() {
+    if (!this.data.coverFallback || this.data.coverUrl === this.data.coverFallback) return;
+    this.setData({
+      coverUrl: this.data.coverFallback,
+      coverBadge: "书场插画"
+    });
+  },
+
+  onPreviewCover() {
+    if (!this.data.coverUrl) return;
+    wx.previewImage({
+      current: this.data.coverUrl,
+      urls: [this.data.coverUrl]
+    });
+  },
+
   onCopySource(e) {
     const url = e.currentTarget.dataset.url;
     if (!url) return;
@@ -91,5 +116,20 @@ Page({
         wx.showToast({ title: "出处链接已复制", icon: "none" });
       }
     });
+  },
+
+  onShareAppMessage() {
+    const story = this.data.story;
+    if (!story) {
+      return {
+        title: "醒木书场 · 每日中外历史小故事",
+        path: "/pages/today/today"
+      };
+    }
+    return {
+      title: story.title,
+      path: `/pages/detail/detail?id=${encodeURIComponent(story.id)}`,
+      imageUrl: this.data.coverUrl || undefined
+    };
   }
 });

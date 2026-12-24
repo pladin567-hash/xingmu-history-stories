@@ -2,6 +2,7 @@ const store = require("../../utils/store.js");
 
 Page({
   data: {
+    heroCover: store.DEFAULT_HERO_COVER,
     latestDateZh: "",
     sourceLabel: "",
     todayStories: [],
@@ -26,7 +27,7 @@ Page({
       const readSet = new Set(store.getReadIds());
       const bookmarkSet = new Set(store.getBookmarks());
       const decorate = (s) =>
-        Object.assign({}, s, {
+        Object.assign({}, s, store.resolveCover(s), {
           dateZh: store.formatDateZh(s.date),
           isRead: readSet.has(s.id),
           isBookmarked: bookmarkSet.has(s.id)
@@ -71,9 +72,30 @@ Page({
     this.refreshData(false);
   },
 
+  onCoverError(e) {
+    const listKey = e.currentTarget.dataset.list;
+    const idx = Number(e.currentTarget.dataset.index);
+    const list = this.data[listKey];
+    if (!Array.isArray(list) || !list[idx]) return;
+    const item = list[idx];
+    if (item.coverUrl === item.coverFallback) return;
+    this.setData({
+      [`${listKey}[${idx}].coverUrl`]: item.coverFallback,
+      [`${listKey}[${idx}].coverBadge`]: "书场插画"
+    });
+  },
+
   onGoArchive() {
     wx.switchTab({
       url: "/pages/archive/archive"
     });
+  },
+
+  onShareAppMessage() {
+    return {
+      title: "醒木书场 · 每日中外历史小故事",
+      path: "/pages/today/today",
+      imageUrl: this.data.heroCover
+    };
   }
 });

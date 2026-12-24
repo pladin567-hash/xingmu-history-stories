@@ -13,6 +13,7 @@ REGION_LABELS: dict[str, str] = {
 }
 
 VALID_GENERATION_MODES: frozenset[str] = frozenset({"llm", "template", "curated"})
+VALID_COVER_KINDS: frozenset[str] = frozenset({"wiki", "theme"})
 
 
 def slugify_topic_key(text: str, prefix: str = "topic") -> str:
@@ -111,6 +112,45 @@ class QuizItem:
 
 
 @dataclass(frozen=True)
+class StoryCover:
+    url: str
+    fallback: str
+    caption: str
+    kind: str = "theme"  # "wiki" | "theme"
+    source_url: str = ""
+
+    def to_dict(self) -> dict[str, str]:
+        data: dict[str, str] = {
+            "url": self.url,
+            "fallback": self.fallback,
+            "caption": self.caption,
+            "kind": self.kind if self.kind in VALID_COVER_KINDS else "theme",
+        }
+        if self.source_url:
+            data["source_url"] = self.source_url
+        return data
+
+    @classmethod
+    def from_dict(cls, raw: dict[str, Any] | None) -> StoryCover | None:
+        if not isinstance(raw, dict):
+            return None
+        url = str(raw.get("url") or "").strip()
+        fallback = str(raw.get("fallback") or url).strip()
+        if not url and not fallback:
+            return None
+        kind = str(raw.get("kind") or "theme").strip()
+        if kind not in VALID_COVER_KINDS:
+            kind = "theme"
+        return cls(
+            url=url or fallback,
+            fallback=fallback or url,
+            caption=str(raw.get("caption") or "").strip(),
+            kind=kind,
+            source_url=str(raw.get("source_url") or "").strip(),
+        )
+
+
+@dataclass(frozen=True)
 class CandidateTopic:
     topic_key: str
     title: str
@@ -128,6 +168,8 @@ class CandidateTopic:
     quiz: QuizItem | None = None
     prewritten: dict[str, Any] | None = None
     lang: str = "zh"
+    image_url: str = ""
+    image_caption: str = ""
 
 
 @dataclass
@@ -151,9 +193,10 @@ class Story:
     quiz: QuizItem
     sources: list[SourceRef]
     generation_mode: str
+    cover: StoryCover | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        payload: dict[str, Any] = {
             "id": self.id,
             "topic_key": self.topic_key,
             "date": self.date,
@@ -174,6 +217,9 @@ class Story:
             "sources": [s.to_dict() for s in self.sources],
             "generation_mode": self.generation_mode,
         }
+        if self.cover is not None:
+            payload["cover"] = self.cover.to_dict()
+        return payload
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> Story:
@@ -203,6 +249,7 @@ class Story:
             quiz=QuizItem.from_dict(raw.get("quiz") or {}),
             sources=[SourceRef.from_dict(s) for s in (raw.get("sources") or [])],
             generation_mode=mode,
+            cover=StoryCover.from_dict(raw.get("cover")),
         )
 
 
@@ -230,4 +277,10 @@ def validate_story_dict(story: dict[str, Any]) -> list[str]:
     quiz = story.get("quiz")
     if not isinstance(quiz, dict) or len(quiz.get("options") or []) < 2:
         errors.append("quiz must include at least 2 options")
+    cover = story.get("cover")
+    if cover is not None:
+        if not isinstance(cover, dict) or not str(cover.get("url") or "").strip():
+            errors.append("cover.url must be a non-empty string when cover is present")
+        elif cover.get("kind") not in VALID_COVER_KINDS:
+            errors.append(f"invalid cover.kind: {cover.get('kind')}")
     return errors

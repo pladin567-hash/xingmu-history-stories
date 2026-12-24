@@ -53,6 +53,7 @@ class PipelineConfig:
     offline: bool = False
     force: bool = False
     bundle_limit: int = 30
+    miniprogram_image_limit: int = 15
     llm_api_key: str = field(default_factory=lambda: _resolve_llm_defaults()[0])
     llm_base_url: str = field(default_factory=lambda: _resolve_llm_defaults()[1])
     llm_model: str = field(default_factory=lambda: _resolve_llm_defaults()[2])
@@ -65,6 +66,14 @@ class PipelineConfig:
     @property
     def data_dir(self) -> Path:
         return self.root_dir / "data"
+
+    @property
+    def web_dir(self) -> Path:
+        return self.root_dir / "web"
+
+    @property
+    def miniprogram_dir(self) -> Path:
+        return self.root_dir / "miniprogram"
 
     @property
     def web_data_path(self) -> Path:

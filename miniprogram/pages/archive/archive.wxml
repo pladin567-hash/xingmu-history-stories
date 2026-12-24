@@ -35,14 +35,26 @@
 
   <block wx:for="{{filteredStories}}" wx:key="id">
     <view class="card {{item.region === 'china' ? 'card-china' : 'card-world'}}" bindtap="onOpenStory" data-id="{{item.id}}">
-      <view class="badges-row">
-        <text class="badge {{item.region === 'china' ? 'badge-china' : 'badge-world'}}">{{item.region_label}}</text>
-        <text class="badge">{{item.dateZh}}</text>
-        <text class="badge">{{item.era}}</text>
-        <text wx:if="{{item.isRead}}" class="badge badge-read">已听毕</text>
+      <view class="compact-row">
+        <image
+          class="compact-thumb"
+          src="{{item.coverUrl}}"
+          mode="aspectFill"
+          lazy-load="true"
+          binderror="onCoverError"
+          data-index="{{index}}"
+        />
+        <view class="compact-info">
+          <view class="badges-row compact-badges">
+            <text class="badge {{item.region === 'china' ? 'badge-china' : 'badge-world'}}">{{item.region_label}}</text>
+            <text class="badge">{{item.era}}</text>
+            <text wx:if="{{item.isRead}}" class="badge badge-read">已听毕</text>
+          </view>
+          <text class="compact-title">{{item.title}}</text>
+          <text class="compact-date">{{item.dateZh}}</text>
+        </view>
       </view>
-      <text class="story-title">{{item.title}}</text>
-      <text class="story-subtitle">{{item.subtitle}}</text>
+      <text class="story-subtitle archive-subtitle">{{item.subtitle}}</text>
       <view class="card-bottom">
         <text class="mini-btn {{item.isBookmarked ? 'mini-btn-active' : ''}}" catchtap="onToggleBookmark" data-id="{{item.id}}">{{item.isBookmarked ? '已收藏' : '收藏'}}</text>
         <text class="card-action">落座听书 →</text>

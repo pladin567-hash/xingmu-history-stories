@@ -108,6 +108,24 @@ class TestVisualAndAssets(unittest.TestCase):
             self.assertTrue((ROOT / "miniprogram" / tab["iconPath"]).exists())
             self.assertTrue((ROOT / "miniprogram" / tab["selectedIconPath"]).exists())
 
+    def test_theme_cover_illustrations_exist_for_web_and_miniprogram(self) -> None:
+        expected_covers = [
+            "hero-stage.jpg",
+            "china-ancient.jpg",
+            "china-tang-song.jpg",
+            "china-ming-qing.jpg",
+            "china-modern.jpg",
+            "world-classical.jpg",
+            "world-exploration.jpg",
+            "world-modern.jpg",
+        ]
+        for name in expected_covers:
+            web_img = ROOT / "web" / "assets" / "covers" / name
+            mp_img = ROOT / "miniprogram" / "assets" / "covers" / name
+            self.assertTrue(web_img.exists(), f"Missing web cover: {web_img}")
+            self.assertTrue(mp_img.exists(), f"Missing miniprogram cover: {mp_img}")
+            self.assertGreater(web_img.stat().st_size, 5000)
+
     def test_seeded_data_files_are_valid_and_synced(self) -> None:
         main_data = json.loads((ROOT / "data" / "stories.json").read_text(encoding="utf-8"))
         web_data = json.loads((ROOT / "web" / "data" / "stories.json").read_text(encoding="utf-8"))
@@ -115,6 +133,8 @@ class TestVisualAndAssets(unittest.TestCase):
         self.assertGreaterEqual(len(main_data["stories"]), 9)
         for story in main_data["stories"]:
             self.assertEqual(validate_story_dict(story), [])
+            self.assertIn("cover", story)
+            self.assertTrue((ROOT / "web" / story["cover"]["url"]).exists(), f"Missing story cover: {story['cover']['url']}")
 
         bundle_text = (ROOT / "miniprogram" / "data" / "stories-bundle.js").read_text(encoding="utf-8")
         json_part = bundle_text.split("module.exports =", 1)[1].strip().rstrip(";")

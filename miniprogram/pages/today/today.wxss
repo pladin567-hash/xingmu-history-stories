@@ -3,8 +3,40 @@
   border: 2rpx solid #D6CBB8;
   border-top: 8rpx solid #9E2A2B;
   border-radius: 20rpx;
-  padding: 28rpx;
   margin-bottom: 24rpx;
+  overflow: hidden;
+}
+
+.hero-media-wrap {
+  position: relative;
+  width: 100%;
+  height: 248rpx;
+  background-color: #EFE8DA;
+  border-bottom: 2rpx solid #D6CBB8;
+}
+
+.hero-media {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hero-media-seal {
+  position: absolute;
+  left: 22rpx;
+  bottom: 18rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 8rpx;
+  background-color: #FFFDF8;
+  border: 2rpx solid #9E2A2B;
+  font-size: 22rpx;
+  font-weight: 800;
+  letter-spacing: 2rpx;
+  color: #000000;
+}
+
+.hero-body {
+  padding: 24rpx 28rpx 28rpx;
 }
 
 .hero-top {

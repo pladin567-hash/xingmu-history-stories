@@ -156,41 +156,72 @@
     });
   }
 
+  function resolveCoverInfo(story) {
+    const cover = (story && story.cover) || {};
+    const toRel = (p) => {
+      const raw = String(p || "").trim();
+      if (!raw) return "";
+      if (/^https?:\/\//i.test(raw) || raw.startsWith("./") || raw.startsWith("/")) return raw;
+      return `./${raw}`;
+    };
+    const fallback = toRel(cover.fallback) || "./assets/covers/china-tang-song.jpg";
+    const url = toRel(cover.url) || fallback;
+    const isWiki = cover.kind === "wiki";
+    return {
+      url,
+      fallback,
+      caption: cover.caption || `醒木书场 · ${(story && story.era) || "历史"}风貌插画`,
+      badge: isWiki ? "历史影像" : "书场插画",
+    };
+  }
+
   function renderStoryCard(story, showDate) {
     const isRead = state.readIds.has(story.id);
     const isSaved = state.bookmarks.has(story.id);
     const regionClass = story.region === "china" ? "is-china" : "is-world";
     const badgeClass = story.region === "china" ? "badge-china" : "badge-world";
+    const cover = resolveCoverInfo(story);
     const tagsHtml = (story.tags || [])
       .slice(0, 3)
       .map((t) => `<span class="tag-chip">${escapeHtml(t)}</span>`)
       .join("");
 
     return `
-      <article class="story-card ${regionClass}" data-open-story="${escapeHtml(story.id)}">
-        <div class="card-meta-row">
-          <div class="meta-badges">
-            <span class="badge ${badgeClass}">${escapeHtml(story.region_label)}</span>
-            <span class="badge">${escapeHtml(story.era)} · ${escapeHtml(story.year_label)}</span>
-            <span class="badge">约 ${story.read_minutes} 分钟</span>
-            ${isRead ? '<span class="badge badge-read">已听毕</span>' : ""}
-          </div>
-          <span class="card-slot">${showDate ? escapeHtml(formatDateZh(story.date)) : `第 ${story.slot} 回`}</span>
+      <article class="story-card story-card-illustrated ${regionClass}" data-open-story="${escapeHtml(story.id)}">
+        <div class="story-card-cover">
+          <img
+            src="${escapeHtml(cover.url)}"
+            alt="${escapeHtml(story.title)}"
+            loading="lazy"
+            data-fallback="${escapeHtml(cover.fallback)}"
+          >
+          <span class="cover-badge">${escapeHtml(cover.badge)}</span>
         </div>
+        <div class="story-card-body">
+          <div class="card-meta-row">
+            <div class="meta-badges">
+              <span class="badge ${badgeClass}">${escapeHtml(story.region_label)}</span>
+              <span class="badge">${escapeHtml(story.era)} · ${escapeHtml(story.year_label)}</span>
+              <span class="badge">约 ${story.read_minutes} 分钟</span>
+              ${isRead ? '<span class="badge badge-read">已听毕</span>' : ""}
+            </div>
+            <span class="card-slot">${showDate ? escapeHtml(formatDateZh(story.date)) : `第 ${story.slot} 回`}</span>
+          </div>
 
-        <h3 class="card-title">${escapeHtml(story.title)}</h3>
-        <p class="card-subtitle">${escapeHtml(story.subtitle)}</p>
-        <p class="card-teaser">${escapeHtml(story.opening)}</p>
+          <h3 class="card-title">${escapeHtml(story.title)}</h3>
+          <p class="card-subtitle">${escapeHtml(story.subtitle)}</p>
+          <p class="card-teaser">${escapeHtml(story.opening)}</p>
 
-        <div class="card-footer">
-          <div class="tag-list">${tagsHtml}</div>
-          <div class="card-actions">
-            <button
-              type="button"
-              class="icon-action-btn ${isSaved ? "is-active" : ""}"
-              data-bookmark-btn="${escapeHtml(story.id)}"
-            >${isSaved ? "已收藏" : "收藏"}</button>
-            <span class="read-cta">落座听书 →</span>
+          <div class="card-footer">
+            <div class="tag-list">${tagsHtml}</div>
+            <div class="card-actions">
+              <button
+                type="button"
+                class="icon-action-btn ${isSaved ? "is-active" : ""}"
+                data-bookmark-btn="${escapeHtml(story.id)}"
+              >${isSaved ? "已收藏" : "收藏"}</button>
+              <span class="read-cta">落座听书 →</span>
+            </div>
           </div>
         </div>
       </article>
@@ -208,17 +239,22 @@
     const recentArchive = state.stories.filter((s) => olderDates.includes(s.date)).slice(0, 4);
 
     appRoot.innerHTML = `
-      <section class="hero-banner">
-        <div class="hero-top">
-          <span class="hero-kicker"><span class="kicker-dot"></span>今日开讲 · 中外史话</span>
-          <span class="hero-date">${escapeHtml(formatDateZh(state.latestDate))}</span>
+      <section class="hero-banner hero-banner-illustrated">
+        <div class="hero-visual">
+          <img src="./assets/covers/hero-stage.jpg" alt="醒木书场卷首插画">
         </div>
-        <h1 class="hero-title">醒木一拍，今日 ${todayStories.length} 回历史小故事已备好</h1>
-        <p class="hero-lead">每篇三五分钟，先听一段有滋有味的真实史话，再收一张史实速览卡，顺手答一题记牢脉络。</p>
-        <div class="progress-row">
-          <span class="progress-meta">今日听书进度：${readToday} / ${todayStories.length} 回</span>
-          <div class="progress-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
-            <div class="progress-fill" style="width: ${pct}%;"></div>
+        <div class="hero-content">
+          <div class="hero-top">
+            <span class="hero-kicker"><span class="kicker-dot"></span>今日开讲 · 中外史话</span>
+            <span class="hero-date">${escapeHtml(formatDateZh(state.latestDate))}</span>
+          </div>
+          <h1 class="hero-title">醒木一拍，今日 ${todayStories.length} 回历史小故事已备好</h1>
+          <p class="hero-lead">每篇三五分钟，先听一段有滋有味的真实史话，赏历史影像，再收一张史实速览卡，顺手答一题记牢脉络。</p>
+          <div class="progress-row">
+            <span class="progress-meta">今日听书进度：${readToday} / ${todayStories.length} 回</span>
+            <div class="progress-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-fill" style="width: ${pct}%;"></div>
+            </div>
           </div>
         </div>
       </section>
@@ -465,6 +501,7 @@
     const hasAnswered = typeof selectedQuiz === "number";
     const badgeClass = story.region === "china" ? "badge-china" : "badge-world";
     const modeText = MODE_LABELS[story.generation_mode] || "史料整理";
+    const cover = resolveCoverInfo(story);
     const prevStory = idx > 0 ? state.stories[idx - 1] : null;
     const nextStory = idx < state.stories.length - 1 ? state.stories[idx + 1] : null;
 
@@ -528,6 +565,18 @@
 
         <h1 class="article-title">${escapeHtml(story.title)}</h1>
         <p class="article-subtitle">${escapeHtml(story.subtitle)}</p>
+
+        <figure class="article-cover">
+          <img
+            src="${escapeHtml(cover.url)}"
+            alt="${escapeHtml(story.title)}"
+            data-fallback="${escapeHtml(cover.fallback)}"
+          >
+          <figcaption class="article-cover-caption">
+            <span class="article-cover-tag">${escapeHtml(cover.badge)}</span>
+            <span>${escapeHtml(cover.caption)}</span>
+          </figcaption>
+        </figure>
 
         <blockquote class="story-opening">${escapeHtml(story.opening)}</blockquote>
 
@@ -640,9 +689,23 @@
         openStory(btn.getAttribute("data-jump-story"));
       });
     });
+
+    bindImageFallbacks();
+  }
+
+  function bindImageFallbacks() {
+    appRoot.querySelectorAll("img[data-fallback]").forEach((img) => {
+      img.addEventListener("error", () => {
+        const fb = img.getAttribute("data-fallback");
+        if (fb && img.getAttribute("src") !== fb) {
+          img.setAttribute("src", fb);
+        }
+      });
+    });
   }
 
   function bindCardInteractions() {
+    bindImageFallbacks();
     appRoot.querySelectorAll("[data-bookmark-btn]").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
