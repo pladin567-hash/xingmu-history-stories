@@ -1,9 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T11:22:40+08:00",
-  "latest_date": "2026-12-30",
-  "total_stories": 27,
+  "updated_at": "2026-12-31T11:32:00+08:00",
+  "latest_date": "2026-12-31",
+  "total_stories": 30,
   "dates": [
+    "2026-12-31",
     "2026-12-30",
     "2026-12-29",
     "2026-12-28",
@@ -15,7 +16,7 @@
     "2026-12-22"
   ],
   "region_counts": {
-    "china": 14,
-    "world": 13
+    "china": 15,
+    "world": 15
   }
 }
